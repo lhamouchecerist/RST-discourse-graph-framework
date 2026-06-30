@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Évaluation RST — Documents Éducatifs</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f4f8;
+         color: #2d3748; line-height: 1.6; }
+  .header { background: linear-gradient(135deg, #2c3e50, #3498db);
+            color: white; padding: 30px 40px; }
+  .header h1 { font-size: 1.8em; margin-bottom: 8px; }
+  .header p  { opacity: 0.85; font-size: 1.05em; }
+  .container { max-width: 960px; margin: 30px auto; padding: 0 20px; }
+  .card { background: white; border-radius: 12px; padding: 28px;
+          margin-bottom: 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+  .card h2 { color: #2c3e50; font-size: 1.3em; margin-bottom: 16px;
+             border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+  .info-box { background: #ebf5fb; border-left: 4px solid #3498db;
+              padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 16px 0; }
+  .versions-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .version-box { border: 2px solid #e2e8f0; border-radius: 10px;
+                 padding: 18px; background: #fafafa; }
+  .version-box.va { border-color: #e74c3c; }
+  .version-box.vb { border-color: #27ae60; }
+  .version-label { font-weight: bold; font-size: 1.1em; margin-bottom: 14px;
+                   padding: 6px 14px; border-radius: 20px; display: inline-block; }
+  .version-label.va { background: #fde8e8; color: #c0392b; }
+  .version-label.vb { background: #e8f8f0; color: #1e8449; }
+  .para-block { background: white; border: 1px solid #e2e8f0;
+                border-radius: 8px; padding: 12px 16px; margin-bottom: 10px;
+                font-size: 0.92em; }
+  .para-num { font-weight: bold; color: #7f8c8d; font-size: 0.85em;
+              margin-bottom: 6px; }
+  .criteria-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .criterion { text-align: center; }
+  .criterion label { display: block; font-weight: 600; color: #2c3e50;
+                     margin-bottom: 8px; font-size: 0.95em; }
+  .criterion .desc { font-size: 0.78em; color: #718096; margin-bottom: 10px; }
+  .stars { display: flex; justify-content: center; gap: 4px; }
+  .stars input { display: none; }
+  .stars label { font-size: 1.8em; cursor: pointer; color: #cbd5e0;
+                 transition: color 0.2s; }
+  .stars input:checked ~ label,
+  .stars label:hover,
+  .stars label:hover ~ label { color: #f6c90e; }
+  .stars { flex-direction: row-reverse; }
+  .comment-box { width: 100%; padding: 12px; border: 2px solid #e2e8f0;
+                 border-radius: 8px; font-size: 0.95em; font-family: inherit;
+                 resize: vertical; min-height: 80px; margin-top: 8px; }
+  .comment-box:focus { outline: none; border-color: #3498db; }
+  .submit-btn { background: linear-gradient(135deg, #2c3e50, #3498db);
+                color: white; padding: 14px 40px; border: none; border-radius: 8px;
+                font-size: 1.1em; cursor: pointer; width: 100%; margin-top: 10px;
+                transition: transform 0.2s; }
+  .submit-btn:hover { transform: translateY(-2px); }
+  .article-nav { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+  .article-btn { padding: 8px 16px; border: 2px solid #3498db; border-radius: 20px;
+                 background: white; color: #3498db; cursor: pointer;
+                 font-size: 0.9em; transition: all 0.2s; }
+  .article-btn.active { background: #3498db; color: white; }
+  .article-section { display: none; }
+  .article-section.active { display: block; }
+  .version-label-header { font-size: 1.2em; margin-bottom: 4px; }
+  .blind-note { background: #fff3cd; border: 1px solid #ffc107;
+                padding: 10px 14px; border-radius: 6px; font-size: 0.88em;
+                margin-bottom: 16px; }
+  .progress { background: #e2e8f0; border-radius: 10px; height: 8px;
+              margin: 10px 0 20px; }
+  .progress-bar { background: #3498db; border-radius: 10px; height: 8px;
+                  transition: width 0.3s; }
+  .result-card { background: #d4edda; border: 1px solid #28a745;
+                 border-radius: 10px; padding: 20px; display: none; }
+  @media (max-width: 700px) {
+    .versions-grid { grid-template-columns: 1fr; }
+    .criteria-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>📚 Évaluation de Documents Éducatifs</h1>
+  <p>Étude sur la cohérence discursive dans les documents structurés par RST</p>
+</div>
+
+<div class="container">
+
+  <!-- Instructions -->
+  <div class="card">
+    <h2>📋 Instructions</h2>
+    <div class="info-box">
+      <strong>Votre mission :</strong> Lire deux versions du même document éducatif
+      et évaluer leur qualité sur 4 critères. Les versions diffèrent dans l'ordre
+      de présentation des paragraphes.
+    </div>
+    <ul style="margin: 16px 0 0 20px; line-height: 2;">
+      <li>Lisez <strong>attentivement</strong> les deux versions avant de noter</li>
+      <li>Notez chaque version <strong>indépendamment</strong> de 1 à 5 étoiles</li>
+      <li>Il n'y a pas de "bonne" réponse — votre ressenti compte</li>
+      <li>Durée estimée : <strong>15-20 minutes</strong></li>
+    </ul>
+    <div class="blind-note" style="margin-top: 16px;">
+      🔒 <strong>Note :</strong> Vous ne savez pas quelle version utilise
+      notre système RST. Les versions sont présentées de façon neutre.
+    </div>
+  </div>
+
+  <!-- Informations évaluateur -->
+  <div class="card">
+    <h2>👤 Informations</h2>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+      <div>
+        <label style="font-weight:600; display:block; margin-bottom:6px;">
+          Prénom / Nom (optionnel)
+        </label>
+        <input type="text" id="evaluator_name" placeholder="Ex: Marie D."
+               style="width:100%; padding:10px; border:2px solid #e2e8f0;
+                      border-radius:8px; font-size:1em;">
+      </div>
+      <div>
+        <label style="font-weight:600; display:block; margin-bottom:6px;">
+          Domaine d'expertise
+        </label>
+        <select id="evaluator_domain"
+                style="width:100%; padding:10px; border:2px solid #e2e8f0;
+                       border-radius:8px; font-size:1em;">
+          <option value="">-- Sélectionner --</option>
+          <option>Informatique / IA</option>
+          <option>Sciences naturelles</option>
+          <option>Sciences humaines</option>
+          <option>Mathématiques</option>
+          <option>Éducation / Pédagogie</option>
+          <option>Linguistique / NLP</option>
+          <option>Autre</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation articles -->
+  <div class="card">
+    <h2>📄 Articles à évaluer</h2>
+    <div class="progress">
+      <div class="progress-bar" id="progressBar" style="width: 10%;"></div>
+    </div>
+    <div class="article-nav" id="articleNav"></div>
+  </div>
+
+  <!-- Articles -->
+  <div id="articlesContainer"></div>
+
+  <!-- Soumission -->
+  <div class="card">
+    <button class="submit-btn" onclick="submitEvaluation()">
+      ✅ Soumettre mon évaluation
+    </button>
+    <div class="result-card" id="resultCard" style="margin-top: 20px;">
+      <h3>🎉 Merci pour votre participation !</h3>
+      <p>Vos évaluations ont été enregistrées.</p>
+      <p id="downloadLink" style="margin-top:10px;"></p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ============================================================
+// DONNÉES — Remplacer par les vrais articles depuis evaluation_pairs.json
+// ============================================================
+const ARTICLES_DATA = [
+  {
+    topic: "Machine Learning",
+    version_a: [
+      "Machine learning is a subset of artificial intelligence that provides systems the ability to automatically learn and improve from experience without being explicitly programmed.",
+      "Supervised learning algorithms are trained using labeled examples, where the desired output is known. The algorithm learns to map input data to the correct output by minimizing prediction errors.",
+      "Unsupervised learning deals with unlabeled data. The algorithm tries to find hidden patterns or intrinsic structures in input data without any external guidance.",
+      "Machine learning has numerous applications across various industries, including healthcare, finance, natural language processing, and computer vision.",
+      "Reinforcement learning trains agents to make decisions by rewarding desired behaviors and penalizing undesired ones, allowing the system to learn optimal strategies through trial and error."
+    ],
+    version_b: [
+      "Machine learning is a subset of artificial intelligence that provides systems the ability to automatically learn and improve from experience without being explicitly programmed.",
+      "Supervised learning algorithms are trained using labeled examples, where the desired output is known. The algorithm learns to map input data to the correct output by minimizing prediction errors.",
+      "Unsupervised learning deals with unlabeled data. The algorithm tries to find hidden patterns or intrinsic structures in input data without any external guidance.",
+      "Reinforcement learning trains agents to make decisions by rewarding desired behaviors and penalizing undesired ones, allowing the system to learn optimal strategies through trial and error.",
+      "Machine learning has numerous applications across various industries, including healthcare, finance, natural language processing, and computer vision."
+    ]
+  },
+  {
+    topic: "Photosynthesis",
+    version_a: [
+      "The light-dependent reactions occur in the thylakoid membranes and convert light energy into chemical energy in the form of ATP and NADPH.",
+      "Photosynthesis is the process by which green plants and some other organisms use sunlight to synthesize nutrients from carbon dioxide and water.",
+      "The Calvin cycle, or light-independent reactions, takes place in the stroma of the chloroplast and uses the energy stored in ATP and NADPH to fix carbon dioxide into organic molecules.",
+      "Photosynthesis is critical for life on Earth as it produces oxygen and organic carbon compounds that form the foundation of most food chains.",
+      "Chlorophyll and other pigments in plant cells absorb sunlight and use this energy to drive the chemical reactions of photosynthesis."
+    ],
+    version_b: [
+      "Photosynthesis is the process by which green plants and some other organisms use sunlight to synthesize nutrients from carbon dioxide and water.",
+      "Chlorophyll and other pigments in plant cells absorb sunlight and use this energy to drive the chemical reactions of photosynthesis.",
+      "The light-dependent reactions occur in the thylakoid membranes and convert light energy into chemical energy in the form of ATP and NADPH.",
+      "The Calvin cycle, or light-independent reactions, takes place in the stroma of the chloroplast and uses the energy stored in ATP and NADPH to fix carbon dioxide into organic molecules.",
+      "Photosynthesis is critical for life on Earth as it produces oxygen and organic carbon compounds that form the foundation of most food chains."
+    ]
+  },
+  {
+    topic: "Climate Change",
+    version_a: [
+      "Scientists use climate models, satellite data, and historical records to study climate change and predict future trends.",
+      "Climate change refers to long-term shifts in global temperatures and weather patterns, primarily caused by human activities since the mid-20th century.",
+      "The consequences of climate change include rising sea levels, more frequent extreme weather events, loss of biodiversity, and disruptions to agricultural systems.",
+      "The primary driver of current climate change is the emission of greenhouse gases such as carbon dioxide, methane, and nitrous oxide from burning fossil fuels, deforestation, and industrial processes.",
+      "International agreements like the Paris Agreement aim to limit global warming by reducing greenhouse gas emissions and transitioning to renewable energy sources."
+    ],
+    version_b: [
+      "Climate change refers to long-term shifts in global temperatures and weather patterns, primarily caused by human activities since the mid-20th century.",
+      "The primary driver of current climate change is the emission of greenhouse gases such as carbon dioxide, methane, and nitrous oxide from burning fossil fuels, deforestation, and industrial processes.",
+      "The consequences of climate change include rising sea levels, more frequent extreme weather events, loss of biodiversity, and disruptions to agricultural systems.",
+      "Scientists use climate models, satellite data, and historical records to study climate change and predict future trends.",
+      "International agreements like the Paris Agreement aim to limit global warming by reducing greenhouse gas emissions and transitioning to renewable energy sources."
+    ]
+  }
+];
+
+const criteria = [
+  { id: 'coherence',   label: '🔗 Cohérence',     desc: 'Les idées s\'enchaînent logiquement' },
+  { id: 'clarity',     label: '💡 Clarté',         desc: 'Le contenu est facile à comprendre' },
+  { id: 'organization',label: '📐 Organisation',   desc: 'La structure est bien organisée' },
+  { id: 'progression', label: '📈 Progressivité',  desc: 'Du simple vers le complexe' },
+];
+
+function buildStars(articleIdx, version, criterion) {
+  const name = `art${articleIdx}_${version}_${criterion}`;
+  let html = `<div class="stars" id="stars_${name}">`;
+  for (let i = 5; i >= 1; i--) {
+    html += `<input type="radio" name="${name}" id="${name}_${i}" value="${i}">`;
+    html += `<label for="${name}_${i}" title="${i} étoile${i>1?'s':''}">★</label>`;
+  }
+  html += '</div>';
+  return html;
+}
+
+function buildArticle(article, idx) {
+  let html = `<div class="article-section ${idx===0?'active':''}" id="article_${idx}">
+    <div class="card">
+      <h2>📄 Article ${idx+1} : ${article.topic}</h2>
+      <div class="versions-grid">`;
+
+  ['a','b'].forEach(v => {
+    const paras = v === 'a' ? article.version_a : article.version_b;
+    const vClass = v === 'a' ? 'va' : 'vb';
+    const vLabel = v === 'a' ? 'Version A' : 'Version B';
+    html += `<div class="version-box ${vClass}">
+      <span class="version-label ${vClass}">${vLabel}</span>`;
+    paras.forEach((p, pi) => {
+      html += `<div class="para-block">
+        <div class="para-num">Paragraphe ${pi+1}</div>
+        <div>${p}</div>
+      </div>`;
+    });
+    html += `</div>`;
+  });
+
+  html += `</div>
+    <hr style="margin: 24px 0; border-color: #e2e8f0;">
+    <h3 style="margin-bottom: 20px; color: #2c3e50;">⭐ Votre évaluation</h3>`;
+
+  ['a','b'].forEach(v => {
+    const vLabel = v === 'a' ? 'Version A' : 'Version B';
+    const vColor = v === 'a' ? '#c0392b' : '#1e8449';
+    html += `<div style="margin-bottom: 24px; padding: 18px; background: #f8f9fa;
+                          border-radius: 10px; border-left: 4px solid ${vColor};">
+      <h4 style="margin-bottom: 16px; color: ${vColor};">${vLabel}</h4>
+      <div class="criteria-grid">`;
+
+    criteria.forEach(c => {
+      html += `<div class="criterion">
+        <label>${c.label}</label>
+        <div class="desc">${c.desc}</div>
+        ${buildStars(idx, v, c.id)}
+      </div>`;
+    });
+
+    html += `</div>
+      <textarea class="comment-box" id="comment_${idx}_${v}"
+                placeholder="Commentaires sur ${vLabel} (optionnel)..."></textarea>
+    </div>`;
+  });
+
+  html += `</div></div>`;
+  return html;
+}
+
+// Construire l'interface
+const nav       = document.getElementById('articleNav');
+const container = document.getElementById('articlesContainer');
+
+ARTICLES_DATA.forEach((article, idx) => {
+  // Bouton navigation
+  const btn = document.createElement('button');
+  btn.className = `article-btn ${idx===0?'active':''}`;
+  btn.textContent = `Article ${idx+1}: ${article.topic}`;
+  btn.onclick = () => showArticle(idx);
+  nav.appendChild(btn);
+
+  // Contenu article
+  container.innerHTML += buildArticle(article, idx);
+});
+
+function showArticle(idx) {
+  document.querySelectorAll('.article-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.article-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(`article_${idx}`).classList.add('active');
+  document.querySelectorAll('.article-btn')[idx].classList.add('active');
+
+  // Mettre à jour la barre de progression
+  const pct = Math.round(((idx+1) / ARTICLES_DATA.length) * 100);
+  document.getElementById('progressBar').style.width = pct + '%';
+}
+
+function getStarValue(name) {
+  const checked = document.querySelector(`input[name="${name}"]:checked`);
+  return checked ? parseInt(checked.value) : null;
+}
+
+function submitEvaluation() {
+  const results = {
+    evaluator: {
+      name:   document.getElementById('evaluator_name').value,
+      domain: document.getElementById('evaluator_domain').value,
+    },
+    timestamp: new Date().toISOString(),
+    articles:  [],
+  };
+
+  let incomplete = false;
+
+  ARTICLES_DATA.forEach((article, idx) => {
+    const articleResult = { topic: article.topic, versions: {} };
+
+    ['a','b'].forEach(v => {
+      const scores = {};
+      criteria.forEach(c => {
+        const val = getStarValue(`art${idx}_${v}_${c.id}`);
+        if (val === null) incomplete = true;
+        scores[c.id] = val;
+      });
+      scores.comment = document.getElementById(`comment_${idx}_${v}`).value;
+      scores.total   = Object.values(scores)
+                             .filter(x => typeof x === 'number')
+                             .reduce((a,b) => a+b, 0);
+      articleResult.versions[v] = scores;
+    });
+
+    results.articles.push(articleResult);
+  });
+
+  if (incomplete) {
+    alert('⚠️ Veuillez noter toutes les versions avant de soumettre.\n\nVérifiez que toutes les étoiles sont remplies.');
+    return;
+  }
+
+  // Calculer les moyennes
+  const summary = { version_a_total: 0, version_b_total: 0, n: 0 };
+  results.articles.forEach(art => {
+    summary.version_a_total += art.versions.a.total;
+    summary.version_b_total += art.versions.b.total;
+    summary.n++;
+  });
+  results.summary = {
+    mean_version_a: (summary.version_a_total / (summary.n * 4)).toFixed(2),
+    mean_version_b: (summary.version_b_total / (summary.n * 4)).toFixed(2),
+    preferred:      summary.version_a_total < summary.version_b_total
+                    ? 'Version B' : 'Version A',
+  };
+
+  // Télécharger JSON
+  const blob = new Blob([JSON.stringify(results, null, 2)],
+                         {type: 'application/json'});
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href     = url;
+  a.download = `evaluation_${results.evaluator.name || 'anonyme'}_${Date.now()}.json`;
+  a.click();
+
+  document.getElementById('resultCard').style.display = 'block';
+  document.getElementById('downloadLink').innerHTML =
+    `<strong>Fichier téléchargé :</strong> ${a.download}<br>
+     <strong>Résumé :</strong> Version A : ${results.summary.mean_version_a}/5 |
+     Version B : ${results.summary.mean_version_b}/5 |
+     Préférence : <strong>${results.summary.preferred}</strong>`;
+
+  window.scrollTo(0, document.body.scrollHeight);
+}
+</script>
+</body>
+</html>
